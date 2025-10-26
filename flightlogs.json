@@ -1,0 +1,33 @@
+[
+  {
+    "flightId": "PK123",
+    "flightMeta": {
+      "flightId": "PK123",
+      "callsign": "PK123",
+      "status": "LANDED",
+      "createdAt": "2025-10-20T18:05:51.178Z",
+      "updatedAt": "2025-10-21T09:18:15.806Z"
+    },
+    "track": [
+      {
+        "flightId": "PK123",
+        "timestamp": "2025-10-20T18:05:51.138Z",
+        "position": { "type": "Point", "coordinates": [67.0099, 24.8615] },
+        "altitude": 10000,
+        "groundSpeed": 300,
+        "heading": 90,
+        "receiverId": "SIM-01"
+      },
+      {
+        "flightId": "PK123",
+        "timestamp": "2025-10-20T18:06:51.741Z",
+        "position": { "type": "Point", "coordinates": [67.2, 25] },
+        "altitude": 12000,
+        "groundSpeed": 290,
+        "heading": 95,
+        "receiverId": "SIM-01"
+      }
+    ],
+    "archivedAt": "2025-10-20T18:05:53.313Z"
+  }
+]

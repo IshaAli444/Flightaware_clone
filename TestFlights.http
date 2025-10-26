@@ -1,0 +1,14 @@
+POST http://localhost:5004/api/tracks
+Content-Type: application/json
+
+{
+  "flightId": "PK777",
+  "timestamp": "2025-10-21T18:30:00Z",
+  "latitude": 40.6413,
+  "longitude": -73.7781,
+  "altitude": 0,
+  "groundSpeed": 0,
+  "heading": 0,
+  "receiverId": "SIM-01",
+  "status": "LANDED"
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Flight path demo</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <script src='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js'></script>
+  <link href='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css' rel='stylesheet' />
+  <style>body,html,#map{height:100%;margin:0;padding:0}</style>
+</head>
+<body>
+<div id='map'></div>
+<script>
+  // If you want Mapbox tiles, change the string below to your token and save file.
+  const MAPBOX_TOKEN = 'pk.eyJ1IjoiaXNoYTQ0NCIsImEiOiJjbWd6YzY4ZzkwMXRpMmxxeHlpYWkwdWo4In0.8nr3DydD9WI6OIeQ26-ioQ';
+  if (MAPBOX_TOKEN && MAPBOX_TOKEN !== 'pk.eyJ1IjoiaXNoYTQ0NCIsImEiOiJjbWd6YzY4ZzkwMXRpMmxxeHlpYWkwdWo4In0.8nr3DydD9WI6OIeQ26-ioQ') mapboxgl.accessToken = MAPBOX_TOKEN;
+  const map = new mapboxgl.Map({ container: 'map', style: 'mapbox://styles/mapbox/streets-v11', center: [67.0, 26.0], zoom: 5 });
+
+  async function loadFlight(flightId){
+    const r = await fetch(`/api/track/${flightId}`);
+    if (!r.ok) { alert('failed to fetch track'); return; }
+    const data = await r.json();
+    const coords = data.track.features.map(f => f.geometry.coordinates);
+    map.on('load', () => {
+      if (map.getSource('route')) { try { map.removeLayer('route-line'); map.removeSource('route'); } catch(e){} }
+      map.addSource('route', { 'type': 'geojson', 'data': { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': coords } } });
+      map.addLayer({ 'id': 'route-line', 'type': 'line', 'source': 'route', 'layout': { 'line-join': 'round', 'line-cap': 'round' }, 'paint': { 'line-width': 3 } });
+
+      if (map.getSource('points')) { try { map.removeLayer('points'); map.removeSource('points'); } catch(e){} }
+      if (coords.length) map.fitBounds(coords.reduce((b, c) => b.extend(c), new mapboxgl.LngLatBounds(coords[0], coords[0])), { padding: 40 });
+    });
+  }
+
+  // set flight id here
+  loadFlight('PK123');
+</script>
+</body>
+</html>
